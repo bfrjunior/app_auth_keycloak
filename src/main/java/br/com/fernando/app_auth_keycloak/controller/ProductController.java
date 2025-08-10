@@ -1,5 +1,6 @@
 package br.com.fernando.app_auth_keycloak.controller;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -10,12 +11,14 @@ import org.springframework.web.bind.annotation.RestController;
 public class ProductController {
 
     @GetMapping("/")
+    @PreAuthorize("hasRole('USER')")
     public String list() {
         return "Listando produtos";
 
     }
 
     @PostMapping("/")
+    @PreAuthorize("hasRole('ADMIN')")
     public String create() {
         return "cadastro produtos";
     }
